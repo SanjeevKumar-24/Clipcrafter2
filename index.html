@@ -2,8 +2,11 @@
 <html lang="en" class="scroll-smooth">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <meta name="theme-color" content="#24050C" id="meta-theme-color" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="format-detection" content="telephone=no" />
   <title>CLIP CRAFTER | Create • Craft • Captivate — Patna, Bihar</title>
 
   <script src="https://cdn.tailwindcss.com"></script>
@@ -11,7 +14,6 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Orbitron:wght@600;700;800;900&family=Playfair+Display:ital,wght@0,500;0,700;0,800;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
 
   <script>
@@ -34,10 +36,10 @@
       /* Default: Event Theme (Maroon & Gold) */
       --bg-main: #24050C;
       --bg-surface: #3B0A16;
-      --bg-card: rgba(74, 14, 29, 0.84);
-      --bg-nav: rgba(36, 5, 12, 0.90);
+      --bg-card: rgba(74, 14, 29, 0.86);
+      --bg-nav: rgba(36, 5, 12, 0.92);
       --text-main: #FFF8EE;
-      --text-muted: rgba(254, 243, 199, 0.78);
+      --text-muted: rgba(254, 243, 199, 0.80);
       --accent-1: #D4AF37;
       --accent-2: #F3D27A;
       --accent-text: #24050C;
@@ -50,14 +52,13 @@
       --orb-2: rgba(184, 138, 30, 0.16);
     }
 
-    /* Editor Theme: Logo Theme (Purple / Blue / Cyan) */
     body[data-theme="editor"] {
       --bg-main: #090A0F;
       --bg-surface: #11131F;
-      --bg-card: rgba(21, 24, 40, 0.88);
-      --bg-nav: rgba(9, 10, 15, 0.90);
+      --bg-card: rgba(21, 24, 40, 0.90);
+      --bg-nav: rgba(9, 10, 15, 0.92);
       --text-main: #F8FAFC;
-      --text-muted: rgba(203, 213, 225, 0.82);
+      --text-muted: rgba(203, 213, 225, 0.84);
       --accent-1: #9D00FF;
       --accent-2: #00F0FF;
       --accent-text: #FFFFFF;
@@ -70,14 +71,13 @@
       --orb-2: rgba(0, 240, 255, 0.18);
     }
 
-    /* Creator Theme: Neon Green */
     body[data-theme="creator"] {
       --bg-main: #040B06;
       --bg-surface: #0A180E;
-      --bg-card: rgba(12, 28, 17, 0.88);
-      --bg-nav: rgba(4, 11, 6, 0.90);
+      --bg-card: rgba(12, 28, 17, 0.90);
+      --bg-nav: rgba(4, 11, 6, 0.92);
       --text-main: #F0FFF4;
-      --text-muted: rgba(187, 247, 208, 0.8);
+      --text-muted: rgba(187, 247, 208, 0.82);
       --accent-1: #00E676;
       --accent-2: #39FF14;
       --accent-text: #041207;
@@ -91,14 +91,25 @@
     }
 
     * { -webkit-tap-highlight-color: transparent; box-sizing: border-box; }
-    html, body { overflow-x: hidden; -webkit-overflow-scrolling: touch; min-height: 100%; }
+    html, body {
+      overflow-x: hidden;
+      -webkit-overflow-scrolling: touch;
+      min-height: 100dvh;
+      touch-action: manipulation;
+    }
 
     body {
       background-color: var(--bg-main);
       color: var(--text-main);
       padding-top: env(safe-area-inset-top);
       padding-bottom: env(safe-area-inset-bottom);
-      transition: background-color 0.45s ease, color 0.45s ease;
+      transition: background-color 0.4s ease, color 0.4s ease;
+    }
+
+    /* Prevent iOS auto-zoom on input focus */
+    input, select, textarea { font-size: 16px !important; }
+    @media (min-width: 640px) {
+      input, select, textarea { font-size: 14px !important; }
     }
 
     .bg-theme-gradient { background: var(--grad-primary); color: var(--accent-text); }
@@ -118,7 +129,8 @@
       backdrop-filter: blur(18px);
       -webkit-backdrop-filter: blur(18px);
       border-bottom: 1px solid var(--border-soft);
-      transition: background 0.45s ease, border-color 0.45s ease;
+      padding-top: env(safe-area-inset-top);
+      transition: background 0.4s ease, border-color 0.4s ease;
     }
 
     .theme-card {
@@ -127,7 +139,7 @@
       box-shadow: 0 12px 35px -10px rgba(0, 0, 0, 0.58);
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
-      transition: all 0.35s ease;
+      transition: all 0.3s ease;
     }
     .theme-card:hover {
       border-color: var(--border-strong);
@@ -140,7 +152,6 @@
       border-radius: 1.75rem;
       border: 1px solid var(--border-soft);
       box-shadow: 0 22px 55px -18px rgba(0, 0, 0, 0.7), 0 0 40px -15px var(--glow-color);
-      transition: all 0.45s ease;
     }
 
     .mode-switcher {
@@ -151,7 +162,6 @@
       border: 1px solid var(--border-soft);
       border-radius: 9999px;
       padding: 4px;
-      transition: all 0.35s ease;
     }
     .mode-indicator {
       position: absolute;
@@ -168,7 +178,7 @@
     .mode-btn {
       position: relative;
       z-index: 1;
-      min-height: 40px;
+      min-height: 44px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -183,9 +193,7 @@
       transition: color 0.3s ease;
     }
     .mode-btn.active { color: var(--accent-text); }
-    @media (min-width: 640px) {
-      .mode-btn { font-size: 12px; min-height: 42px; }
-    }
+    @media (min-width: 640px) { .mode-btn { font-size: 12px; } }
 
     .theme-divider { display: flex; align-items: center; justify-content: center; gap: 14px; }
     .theme-divider::before, .theme-divider::after {
@@ -202,6 +210,31 @@
     }
     .animate-sparkle { animation: sparkleSpin 3.6s ease-in-out infinite; }
 
+    /* Slide-Up Bottom Sheet Drawer */
+    .drawer-backdrop {
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.28s ease;
+    }
+    .drawer-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .drawer-sheet {
+      transform: translateY(100%);
+      transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+      padding-bottom: calc(1rem + env(safe-area-inset-bottom));
+    }
+    .drawer-backdrop.open .drawer-sheet {
+      transform: translateY(0);
+    }
+    @media (min-width: 768px) {
+      .drawer-sheet {
+        max-height: 82dvh;
+        border-radius: 1.75rem;
+      }
+    }
+
     input[type="checkbox"] { accent-color: var(--accent-2); }
     input[type="date"] { color-scheme: dark; }
 
@@ -212,13 +245,13 @@
 </head>
 <body data-theme="event" class="font-sans antialiased">
 
-  <!-- ==================== STICKY HEADER ==================== -->
-  <header class="fixed top-0 left-0 right-0 z-50 glass-nav">
+  <!-- ==================== STICKY HEADER (BIGGER LOGO) ==================== -->
+  <header class="fixed top-0 left-0 right-0 z-40 glass-nav">
     <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
-      <div class="flex items-center justify-between h-16 sm:h-18 gap-2 sm:gap-3">
-        <!-- EXACT LOGO KEPT SAME EVERYWHERE -->
+      <div class="flex items-center justify-between py-2.5 sm:py-3 gap-2 sm:gap-3">
+        <!-- ENLARGED CLIP CRAFTER LOGO -->
         <a href="#" onclick="selectSection('event'); return false;" class="flex items-center shrink-0" aria-label="Clip Crafter Home">
-          <svg class="h-8 sm:h-11 w-auto overflow-visible" viewBox="0 0 430 96" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <svg class="h-11 sm:h-14 lg:h-16 w-auto overflow-visible" viewBox="0 0 430 96" fill="none" xmlns="http://www.w3.org/2000/svg">
             <defs>
               <linearGradient id="ccGradMain" x1="10" y1="15" x2="115" y2="85" gradientUnits="userSpaceOnUse">
                 <stop offset="0%" stop-color="#C026D3"/>
@@ -295,17 +328,17 @@
 
         <!-- Instagram & Book CTA -->
         <div class="flex items-center gap-2 shrink-0">
-          <a href="https://www.instagram.com/clip_crafter.media?jplx=MWdnanU0aHZoYXd1Mg%3D%3D&utm_source=qr" target="_blank" rel="noopener noreferrer" aria-label="Instagram" class="w-10 h-10 rounded-full theme-surface border theme-border theme-accent flex items-center justify-center transition hover:scale-105">
-            <i class="fa-brands fa-instagram text-base"></i>
+          <a href="https://www.instagram.com/clip_crafter.media?jplx=MWdnanU0aHZoYXd1Mg%3D%3D&utm_source=qr" target="_blank" rel="noopener noreferrer" aria-label="Instagram" class="w-11 h-11 rounded-full theme-surface border theme-border theme-accent flex items-center justify-center transition active:scale-95">
+            <i class="fa-brands fa-instagram text-lg"></i>
           </a>
-          <button type="button" onclick="scrollToActiveCalculator()" class="px-4 sm:px-5 py-2.5 min-h-[40px] rounded-full bg-theme-gradient font-display text-[10px] sm:text-[11px] font-bold tracking-wider uppercase shadow-lg flex items-center gap-1.5 hover:brightness-110 transition cursor-pointer">
+          <button type="button" onclick="scrollToActiveCalculator()" class="px-4 sm:px-5 min-h-[44px] rounded-full bg-theme-gradient font-display text-[10px] sm:text-[11px] font-bold tracking-wider uppercase shadow-lg flex items-center gap-1.5 hover:brightness-110 active:scale-95 transition cursor-pointer">
             <span>Book</span>
           </button>
         </div>
       </div>
 
       <!-- Mobile 3-Section Switcher -->
-      <div class="lg:hidden pb-3 pt-1">
+      <div class="lg:hidden pb-2.5">
         <div class="mode-switcher w-full" role="tablist">
           <div class="mode-indicator" id="indicator-mobile"></div>
           <button type="button" onclick="selectSection('event')" data-tab="event" class="mode-btn active">
@@ -323,12 +356,12 @@
   </header>
 
   <!-- ==================== PANEL 1: EVENT (MAROON & GOLD) ==================== -->
-  <main id="panel-event" class="pt-32 sm:pt-36 lg:pt-24 relative">
-    <section class="relative py-8 sm:py-14">
-      <div class="absolute top-0 -left-24 w-[380px] h-[380px] orb-1 rounded-full pointer-events-none"></div>
-      <div class="absolute bottom-0 -right-24 w-[380px] h-[380px] orb-2 rounded-full pointer-events-none"></div>
+  <main id="panel-event" class="pt-36 sm:pt-40 lg:pt-28 relative">
+    <section class="relative py-6 sm:py-12">
+      <div class="absolute top-0 -left-24 w-[360px] h-[360px] orb-1 rounded-full pointer-events-none"></div>
+      <div class="absolute bottom-0 -right-24 w-[360px] h-[360px] orb-2 rounded-full pointer-events-none"></div>
       <div class="max-w-5xl mx-auto px-4 sm:px-6 text-center relative z-10">
-        <div class="theme-hero-frame p-6 sm:p-11">
+        <div class="theme-hero-frame p-6 sm:p-10">
           <span class="inline-flex flex-wrap justify-center items-center gap-2 px-3.5 py-1.5 rounded-full theme-bg border theme-border theme-accent font-mono text-[10px] sm:text-xs font-bold uppercase tracking-wider mb-5">
             ⚡ 24-Hr Delivery • 📱 iPhone 17 Setup • 🏆 5 Years Editing Experience
           </span>
@@ -338,9 +371,9 @@
           </h1>
           <div class="theme-divider my-4"><i class="fa-solid fa-diamond theme-accent text-xs"></i></div>
           <p class="theme-muted text-sm sm:text-lg max-w-2xl mx-auto mb-7 leading-relaxed">
-            Patna’s fast, solo-run creative studio backed by <strong class="theme-accent">5 Years of Video Editing Experience</strong> for Weddings, Birthdays, Family Events, Car & Bike Shoots, and Digital/Printed Cards. Select multiple events below and pick a separate date for each!
+            Patna’s fast, solo-run creative studio backed by <strong class="theme-accent">5 Years of Video Editing Experience</strong>. Tap any category below to slide open its packages and pick your dates!
           </p>
-          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-3 max-w-2xl mx-auto mb-8 pt-5 border-t theme-border">
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-3 max-w-2xl mx-auto mb-7 pt-5 border-t theme-border">
             <div class="p-3 rounded-2xl theme-bg border theme-border">
               <p class="font-display font-black text-base sm:text-xl text-theme-gradient">5 Years</p>
               <p class="text-[10px] sm:text-xs theme-muted">Editor Experience</p>
@@ -360,7 +393,7 @@
           </div>
           <div class="flex flex-col sm:flex-row justify-center gap-3">
             <a href="#event-calculator" class="w-full sm:w-auto px-8 py-4 rounded-full bg-theme-gradient font-display font-bold text-xs uppercase tracking-wider shadow-xl hover:brightness-110 transition">
-              Select Events & Dates
+              Browse Event Packages
             </a>
             <button type="button" onclick="selectSection('creator')" class="w-full sm:w-auto px-8 py-4 rounded-full theme-bg border theme-border font-display font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-2 hover:opacity-90 transition cursor-pointer">
               <i class="fa-solid fa-video theme-accent"></i> Rent Studio & Gears
@@ -370,34 +403,89 @@
       </div>
     </section>
 
-    <section id="event-calculator" class="py-10 sm:py-12 relative z-10">
-      <div class="max-w-6xl mx-auto px-4 sm:px-6">
-        <div class="text-center max-w-2xl mx-auto mb-8 sm:mb-10">
-          <span class="font-mono text-xs uppercase tracking-widest theme-accent">Official Event Rate Card</span>
+    <!-- COMPACT CATEGORY CARDS (OPEN SLIDE-UP DRAWER) -->
+    <section id="event-calculator" class="py-8 sm:py-12 relative z-10">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6">
+        <div class="text-center max-w-2xl mx-auto mb-7">
+          <span class="font-mono text-xs uppercase tracking-widest theme-accent">Tap to Open • Less Scrolling</span>
           <h2 class="font-serif font-bold text-3xl sm:text-4xl mt-2">
-            Select Events, <span class="text-theme-gradient">Reels & Dates</span>
+            Choose Your <span class="text-theme-gradient">Event Category</span>
           </h2>
-          <p class="theme-muted text-xs sm:text-sm mt-2">Tap any event to select it and choose its <strong>Event Date</strong>.</p>
+          <p class="theme-muted text-xs sm:text-sm mt-2">Tap a card to slide up its packages, pick multiple events, and set dates.</p>
         </div>
 
-        <div class="theme-card rounded-3xl p-4 sm:p-8 space-y-8">
-          <div>
-            <h3 class="font-serif font-bold text-lg sm:text-xl theme-accent mb-3.5 flex items-center gap-2">💍 Wedding & Ceremonies</h3>
-            <div id="grid-wedding" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3"></div>
-          </div>
-          <div>
-            <h3 class="font-serif font-bold text-lg sm:text-xl theme-accent mb-3.5 flex items-center gap-2">🎂 Birthday & Other Events</h3>
-            <div id="grid-other" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3"></div>
-          </div>
-          <div>
-            <h3 class="font-serif font-bold text-lg sm:text-xl theme-accent mb-3.5 flex items-center gap-2">🚗 Car & Bike Cinematic Shoots</h3>
-            <div id="grid-vehicle" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3"></div>
-          </div>
-          <div id="admin-extra-features-wrap" class="hidden">
-            <h3 class="font-serif font-bold text-lg sm:text-xl theme-accent mb-3.5 flex items-center gap-2">✨ Extra Features & Add-Ons</h3>
-            <div id="grid-extra" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3"></div>
+        <div class="theme-card rounded-3xl p-4 sm:p-8 space-y-6">
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
+            <!-- Wedding Card -->
+            <button type="button" onclick="openEventDrawer('wedding')" class="text-left p-5 rounded-2xl theme-bg border theme-border hover:border-[var(--accent-2)] active:scale-[0.98] transition flex flex-col justify-between gap-4 cursor-pointer">
+              <div class="flex items-start justify-between gap-2">
+                <span class="text-3xl">💍</span>
+                <span id="badge-count-wedding" class="px-2.5 py-1 rounded-full theme-surface border theme-border font-mono text-[10px] font-bold theme-accent">0 Selected</span>
+              </div>
+              <div>
+                <h3 class="font-serif font-bold text-xl">Wedding & Ceremonies</h3>
+                <p class="text-xs theme-muted mt-1">Haldi, Mehendi, Engagement, Sangeet, Wedding & Reception</p>
+              </div>
+              <div class="flex items-center justify-between text-xs font-mono theme-accent pt-2 border-t theme-border">
+                <span>Tap to select</span>
+                <i class="fa-solid fa-chevron-up"></i>
+              </div>
+            </button>
+
+            <!-- Birthday & Other Card -->
+            <button type="button" onclick="openEventDrawer('other')" class="text-left p-5 rounded-2xl theme-bg border theme-border hover:border-[var(--accent-2)] active:scale-[0.98] transition flex flex-col justify-between gap-4 cursor-pointer">
+              <div class="flex items-start justify-between gap-2">
+                <span class="text-3xl">🎂</span>
+                <span id="badge-count-other" class="px-2.5 py-1 rounded-full theme-surface border theme-border font-mono text-[10px] font-bold theme-accent">0 Selected</span>
+              </div>
+              <div>
+                <h3 class="font-serif font-bold text-xl">Birthday & Other Events</h3>
+                <p class="text-xs theme-muted mt-1">Birthday, Anniversary, Baby Shower, Griha Pravesh & E-Cards</p>
+              </div>
+              <div class="flex items-center justify-between text-xs font-mono theme-accent pt-2 border-t theme-border">
+                <span>Tap to select</span>
+                <i class="fa-solid fa-chevron-up"></i>
+              </div>
+            </button>
+
+            <!-- Car & Bike Cinematic Shoot Card -->
+            <button type="button" onclick="openEventDrawer('vehicle')" class="text-left p-5 rounded-2xl theme-bg border theme-border hover:border-[var(--accent-2)] active:scale-[0.98] transition flex flex-col justify-between gap-4 cursor-pointer">
+              <div class="flex items-start justify-between gap-2">
+                <span class="text-3xl">🚗</span>
+                <span id="badge-count-vehicle" class="px-2.5 py-1 rounded-full theme-surface border theme-border font-mono text-[10px] font-bold theme-accent">0 Selected</span>
+              </div>
+              <div>
+                <h3 class="font-serif font-bold text-xl">Car & Bike Cinematic</h3>
+                <p class="text-xs theme-muted mt-1">Single Reel, Premium & Full Showcase shoots</p>
+              </div>
+              <div class="flex items-center justify-between text-xs font-mono theme-accent pt-2 border-t theme-border">
+                <span>Tap to select</span>
+                <i class="fa-solid fa-chevron-up"></i>
+              </div>
+            </button>
+
+            <!-- Extra Admin Add-Ons Card (auto-shown if any extra items exist) -->
+            <button id="card-cat-extra" type="button" onclick="openEventDrawer('extra')" class="hidden text-left p-5 rounded-2xl theme-bg border theme-border hover:border-[var(--accent-2)] active:scale-[0.98] transition flex-col justify-between gap-4 cursor-pointer sm:col-span-2 lg:col-span-3">
+              <div class="flex items-center justify-between gap-2">
+                <div class="flex items-center gap-3">
+                  <span class="text-2xl">✨</span>
+                  <div>
+                    <h3 class="font-serif font-bold text-lg">Extra Features & Add-Ons</h3>
+                    <p class="text-xs theme-muted">Custom packages & services added by studio</p>
+                  </div>
+                </div>
+                <span id="badge-count-extra" class="px-2.5 py-1 rounded-full theme-surface border theme-border font-mono text-[10px] font-bold theme-accent shrink-0">0 Selected</span>
+              </div>
+            </button>
           </div>
 
+          <!-- Selected Events Chips Summary -->
+          <div id="selected-events-summary" class="hidden p-3.5 rounded-2xl theme-bg border theme-border space-y-2">
+            <p class="text-[11px] font-mono uppercase tracking-wider theme-accent">Selected Events</p>
+            <div id="selected-events-chips" class="flex flex-wrap gap-2"></div>
+          </div>
+
+          <!-- Extras Counters -->
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 pt-3 border-t theme-border">
             <div class="theme-bg border theme-border rounded-2xl p-4 flex items-center justify-between gap-3">
               <div>
@@ -405,9 +493,9 @@
                 <p class="text-[11px] theme-muted">₹<span id="extra-reel-rate-label">1,000</span> each</p>
               </div>
               <div class="flex items-center gap-2.5">
-                <button type="button" onclick="adjustExtraReels(-1)" class="w-10 h-10 rounded-xl theme-surface border theme-border font-bold text-base cursor-pointer">−</button>
+                <button type="button" onclick="adjustExtraReels(-1)" class="w-11 h-11 rounded-xl theme-surface border theme-border font-bold text-lg cursor-pointer">−</button>
                 <span id="calc-extra-reels" class="font-mono font-bold text-sm w-6 text-center">0</span>
-                <button type="button" onclick="adjustExtraReels(1)" class="w-10 h-10 rounded-xl theme-surface border theme-border font-bold text-base cursor-pointer">+</button>
+                <button type="button" onclick="adjustExtraReels(1)" class="w-11 h-11 rounded-xl theme-surface border theme-border font-bold text-lg cursor-pointer">+</button>
               </div>
             </div>
             <div class="theme-bg border theme-border rounded-2xl p-4 flex items-center justify-between gap-3">
@@ -416,16 +504,16 @@
                 <p class="text-[11px] theme-muted">₹<span id="extra-hr-rate-label">800</span> per hour</p>
               </div>
               <div class="flex items-center gap-2.5">
-                <button type="button" onclick="adjustShootHrs(-1)" class="w-10 h-10 rounded-xl theme-surface border theme-border font-bold text-base cursor-pointer">−</button>
+                <button type="button" onclick="adjustShootHrs(-1)" class="w-11 h-11 rounded-xl theme-surface border theme-border font-bold text-lg cursor-pointer">−</button>
                 <span id="calc-shoot-hrs" class="font-mono font-bold text-sm w-8 text-center">0h</span>
-                <button type="button" onclick="adjustShootHrs(1)" class="w-10 h-10 rounded-xl theme-surface border theme-border font-bold text-base cursor-pointer">+</button>
+                <button type="button" onclick="adjustShootHrs(1)" class="w-11 h-11 rounded-xl theme-surface border theme-border font-bold text-lg cursor-pointer">+</button>
               </div>
             </div>
           </div>
 
-          <label class="flex items-center justify-between theme-bg border theme-border rounded-2xl p-3.5 text-xs cursor-pointer">
+          <label class="flex items-center justify-between theme-bg border theme-border rounded-2xl p-4 text-xs cursor-pointer">
             <span class="flex items-center gap-2.5 theme-muted">
-              <input id="calc-outside-patna" type="checkbox" onchange="updateCartCalc()" class="w-4 h-4" />
+              <input id="calc-outside-patna" type="checkbox" onchange="updateCartCalc()" class="w-5 h-5" />
               Event is outside Patna (Travel charge extra)
             </span>
             <span class="font-mono theme-accent font-bold">EXTRA</span>
@@ -441,8 +529,8 @@
               <p id="calc-split" class="text-xs theme-muted font-mono mt-1">50% Advance: ₹0 • Before Delivery: ₹0</p>
               <p id="calc-reels-summary" class="text-xs theme-accent font-mono mt-1">Total Reels Included: 0</p>
             </div>
-            <button type="button" onclick="requestNameForQuote()" class="w-full lg:w-auto px-8 py-4 rounded-full bg-theme-gradient font-display font-bold text-xs uppercase tracking-wider shadow-lg flex items-center justify-center gap-2 cursor-pointer hover:brightness-110 transition">
-              <i class="fa-brands fa-whatsapp text-base"></i>
+            <button type="button" onclick="requestNameForQuote()" class="w-full lg:w-auto px-8 py-4 min-h-[50px] rounded-full bg-theme-gradient font-display font-bold text-xs uppercase tracking-wider shadow-lg flex items-center justify-center gap-2 cursor-pointer hover:brightness-110 active:scale-[0.98] transition">
+              <i class="fa-brands fa-whatsapp text-lg"></i>
               <span>Send Events & Dates on WhatsApp</span>
             </button>
           </div>
@@ -450,6 +538,7 @@
       </div>
     </section>
 
+    <!-- DIGITAL & PRINTED CARD DELIVERY -->
     <section id="card-delivery" class="py-10 sm:py-12 pb-20 relative z-10">
       <div class="max-w-5xl mx-auto px-4 sm:px-6">
         <div class="theme-card rounded-3xl p-5 sm:p-9">
@@ -460,22 +549,22 @@
           <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
             <div class="lg:col-span-7 space-y-4">
               <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
-                <button type="button" onclick="setCardType('Wedding', this)" class="card-type-btn py-2.5 rounded-xl bg-theme-gradient font-bold text-xs cursor-pointer">Wedding</button>
-                <button type="button" onclick="setCardType('Birthday', this)" class="card-type-btn py-2.5 rounded-xl theme-bg border theme-border font-bold text-xs cursor-pointer">Birthday</button>
-                <button type="button" onclick="setCardType('Anniversary', this)" class="card-type-btn py-2.5 rounded-xl theme-bg border theme-border font-bold text-xs cursor-pointer">Anniversary</button>
-                <button type="button" onclick="setCardType('Griha Pravesh', this)" class="card-type-btn py-2.5 rounded-xl theme-bg border theme-border font-bold text-xs cursor-pointer">Griha Pravesh</button>
+                <button type="button" onclick="setCardType('Wedding', this)" class="card-type-btn py-3 rounded-xl bg-theme-gradient font-bold text-xs cursor-pointer">Wedding</button>
+                <button type="button" onclick="setCardType('Birthday', this)" class="card-type-btn py-3 rounded-xl theme-bg border theme-border font-bold text-xs cursor-pointer">Birthday</button>
+                <button type="button" onclick="setCardType('Anniversary', this)" class="card-type-btn py-3 rounded-xl theme-bg border theme-border font-bold text-xs cursor-pointer">Anniversary</button>
+                <button type="button" onclick="setCardType('Griha Pravesh', this)" class="card-type-btn py-3 rounded-xl theme-bg border theme-border font-bold text-xs cursor-pointer">Griha Pravesh</button>
               </div>
               <div class="grid sm:grid-cols-2 gap-3">
-                <input id="card-name-input" type="text" value="Aarav & Ananya" oninput="updateCardPreview()" placeholder="Name / Couple" class="w-full px-4 py-3 rounded-xl theme-bg border theme-border text-sm focus:outline-none" />
-                <input id="card-date-input" type="date" value="2026-12-25" oninput="updateCardPreview()" class="w-full px-4 py-3 rounded-xl theme-bg border theme-border text-sm focus:outline-none" />
+                <input id="card-name-input" type="text" value="Aarav & Ananya" oninput="updateCardPreview()" placeholder="Name / Couple" class="w-full px-4 py-3 rounded-xl theme-bg border theme-border focus:outline-none" />
+                <input id="card-date-input" type="date" value="2026-12-25" oninput="updateCardPreview()" class="w-full px-4 py-3 rounded-xl theme-bg border theme-border focus:outline-none" />
               </div>
-              <input id="card-venue-input" type="text" value="Grand Palace, Patna, Bihar" oninput="updateCardPreview()" placeholder="Venue / Address" class="w-full px-4 py-3 rounded-xl theme-bg border theme-border text-sm focus:outline-none" />
-              <button type="button" onclick="requestNameForCard()" class="w-full py-3.5 rounded-full bg-theme-gradient font-display font-bold text-xs uppercase tracking-wider cursor-pointer hover:brightness-110 transition">
+              <input id="card-venue-input" type="text" value="Grand Palace, Patna, Bihar" oninput="updateCardPreview()" placeholder="Venue / Address" class="w-full px-4 py-3 rounded-xl theme-bg border theme-border focus:outline-none" />
+              <button type="button" onclick="requestNameForCard()" class="w-full py-4 rounded-full bg-theme-gradient font-display font-bold text-xs uppercase tracking-wider cursor-pointer hover:brightness-110 transition">
                 <i class="fa-brands fa-whatsapp mr-1.5"></i> Order Invite Card on WhatsApp
               </button>
             </div>
             <div class="lg:col-span-5">
-              <div class="theme-bg rounded-3xl p-7 text-center border-2 theme-border min-h-[250px] flex flex-col justify-center shadow-inner">
+              <div class="theme-bg rounded-3xl p-7 text-center border-2 theme-border min-h-[240px] flex flex-col justify-center shadow-inner">
                 <span id="preview-card-badge" class="font-mono text-[10px] uppercase tracking-[0.25em] theme-accent mb-2">WEDDING INVITATION</span>
                 <h3 id="preview-card-name" class="font-serif font-extrabold text-3xl mb-3">Aarav & Ananya</h3>
                 <div class="theme-divider my-2"><i class="fa-solid fa-diamond theme-accent text-[10px]"></i></div>
@@ -491,12 +580,12 @@
   </main>
 
   <!-- ==================== PANEL 2: EDITOR (LOGO THEME) ==================== -->
-  <main id="panel-editor" class="hidden pt-32 sm:pt-36 lg:pt-24 relative">
-    <section class="relative py-8 sm:py-14">
-      <div class="absolute top-0 -left-24 w-[380px] h-[380px] orb-1 rounded-full pointer-events-none"></div>
-      <div class="absolute bottom-0 -right-24 w-[380px] h-[380px] orb-2 rounded-full pointer-events-none"></div>
+  <main id="panel-editor" class="hidden pt-36 sm:pt-40 lg:pt-28 relative">
+    <section class="relative py-6 sm:py-12">
+      <div class="absolute top-0 -left-24 w-[360px] h-[360px] orb-1 rounded-full pointer-events-none"></div>
+      <div class="absolute bottom-0 -right-24 w-[360px] h-[360px] orb-2 rounded-full pointer-events-none"></div>
       <div class="max-w-5xl mx-auto px-4 sm:px-6 text-center relative z-10">
-        <div class="theme-hero-frame p-6 sm:p-11">
+        <div class="theme-hero-frame p-6 sm:p-10">
           <span class="inline-flex flex-wrap justify-center items-center gap-2 px-3.5 py-1.5 rounded-full theme-bg border theme-border theme-accent font-mono text-[10px] sm:text-xs font-bold uppercase tracking-wider mb-5">
             🎬 Post-Production Studio • 🏆 5 Years Editing Experience • ⚡ 24–48 Hr Turnaround
           </span>
@@ -515,13 +604,11 @@
       </div>
     </section>
 
-    <section id="editor-calculator" class="py-10 sm:py-12 pb-20 relative z-10">
+    <section id="editor-calculator" class="py-8 sm:py-12 pb-20 relative z-10">
       <div class="max-w-6xl mx-auto px-4 sm:px-6">
-        <div class="text-center max-w-2xl mx-auto mb-8 sm:mb-10">
+        <div class="text-center max-w-2xl mx-auto mb-8">
           <span class="font-mono text-xs uppercase tracking-widest theme-accent">Video Editing Rate Card</span>
-          <h2 class="font-display font-bold text-2xl sm:text-4xl mt-2">
-            Select Your <span class="text-theme-gradient">Editing Packages</span>
-          </h2>
+          <h2 class="font-display font-bold text-2xl sm:text-4xl mt-2">Select Your <span class="text-theme-gradient">Editing Packages</span></h2>
         </div>
 
         <div class="theme-card rounded-3xl p-4 sm:p-8 space-y-8">
@@ -541,11 +628,11 @@
           <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5 pt-3 border-t theme-border">
             <div>
               <label class="block text-[11px] font-mono uppercase tracking-wider theme-muted mb-1.5">Raw Footage Link (Optional)</label>
-              <input id="editor-footage-link" type="url" placeholder="Google Drive / WeTransfer link" class="w-full px-4 py-3 rounded-xl theme-bg border theme-border text-sm focus:outline-none" />
+              <input id="editor-footage-link" type="url" placeholder="Google Drive / WeTransfer link" class="w-full px-4 py-3 rounded-xl theme-bg border theme-border focus:outline-none" />
             </div>
             <div>
               <label class="block text-[11px] font-mono uppercase tracking-wider theme-muted mb-1.5">Style / Reference Note (Optional)</label>
-              <input id="editor-style-note" type="text" placeholder="e.g. Fast cuts, kinetic captions, cinematic SFX" class="w-full px-4 py-3 rounded-xl theme-bg border theme-border text-sm focus:outline-none" />
+              <input id="editor-style-note" type="text" placeholder="e.g. Fast cuts, kinetic captions, cinematic SFX" class="w-full px-4 py-3 rounded-xl theme-bg border theme-border focus:outline-none" />
             </div>
           </div>
 
@@ -559,8 +646,8 @@
               <p id="edit-calc-split" class="text-xs theme-muted font-mono mt-1">50% Advance: ₹0 • Before Delivery: ₹0</p>
               <p id="edit-calc-summary" class="text-xs theme-accent font-mono mt-1">Selected Items: 0</p>
             </div>
-            <button type="button" onclick="requestNameForEditQuote()" class="w-full lg:w-auto px-8 py-4 rounded-full bg-theme-gradient font-display font-bold text-xs uppercase tracking-wider shadow-lg flex items-center justify-center gap-2 cursor-pointer hover:brightness-110 transition">
-              <i class="fa-brands fa-whatsapp text-base"></i>
+            <button type="button" onclick="requestNameForEditQuote()" class="w-full lg:w-auto px-8 py-4 min-h-[50px] rounded-full bg-theme-gradient font-display font-bold text-xs uppercase tracking-wider shadow-lg flex items-center justify-center gap-2 cursor-pointer hover:brightness-110 transition">
+              <i class="fa-brands fa-whatsapp text-lg"></i>
               <span>Send Edit Order on WhatsApp</span>
             </button>
           </div>
@@ -569,13 +656,13 @@
     </section>
   </main>
 
-  <!-- ==================== PANEL 3: CREATOR — STUDIO & GEARS (NEON GREEN) ==================== -->
-  <main id="panel-creator" class="hidden pt-32 sm:pt-36 lg:pt-24 relative">
-    <section class="relative py-8 sm:py-14">
-      <div class="absolute top-0 -left-24 w-[380px] h-[380px] orb-1 rounded-full pointer-events-none"></div>
-      <div class="absolute bottom-0 -right-24 w-[380px] h-[380px] orb-2 rounded-full pointer-events-none"></div>
+  <!-- ==================== PANEL 3: CREATOR — STUDIO & GEARS ==================== -->
+  <main id="panel-creator" class="hidden pt-36 sm:pt-40 lg:pt-28 relative">
+    <section class="relative py-6 sm:py-12">
+      <div class="absolute top-0 -left-24 w-[360px] h-[360px] orb-1 rounded-full pointer-events-none"></div>
+      <div class="absolute bottom-0 -right-24 w-[360px] h-[360px] orb-2 rounded-full pointer-events-none"></div>
       <div class="max-w-5xl mx-auto px-4 sm:px-6 text-center relative z-10">
-        <div class="theme-hero-frame p-6 sm:p-11">
+        <div class="theme-hero-frame p-6 sm:p-10">
           <span class="inline-flex flex-wrap justify-center items-center gap-2 px-3.5 py-1.5 rounded-full theme-bg border theme-border theme-accent font-mono text-[10px] sm:text-xs font-bold uppercase tracking-wider mb-5">
             🎥 Studio Space • 📱 iPhone Rig • 🎙️ Wireless Mic • 💡 Pro Lights
           </span>
@@ -594,13 +681,11 @@
       </div>
     </section>
 
-    <section id="creator-calculator" class="py-10 sm:py-12 pb-20 relative z-10">
+    <section id="creator-calculator" class="py-8 sm:py-12 pb-20 relative z-10">
       <div class="max-w-6xl mx-auto px-4 sm:px-6">
-        <div class="text-center max-w-2xl mx-auto mb-8 sm:mb-10">
+        <div class="text-center max-w-2xl mx-auto mb-8">
           <span class="font-mono text-xs uppercase tracking-widest theme-accent">Studio & Gear Rate Card</span>
-          <h2 class="font-display font-bold text-2xl sm:text-4xl mt-2">
-            Pick Your <span class="text-theme-gradient">Studio & Equipment</span>
-          </h2>
+          <h2 class="font-display font-bold text-2xl sm:text-4xl mt-2">Pick Your <span class="text-theme-gradient">Studio & Equipment</span></h2>
         </div>
 
         <div class="theme-card rounded-3xl p-4 sm:p-8 space-y-8">
@@ -608,7 +693,6 @@
             <h3 class="font-display font-bold text-base sm:text-lg theme-accent mb-3.5 flex items-center gap-2"><i class="fa-solid fa-building"></i> Studio Space Booking</h3>
             <div id="grid-creator-studio" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3"></div>
           </div>
-
           <div>
             <h3 class="font-display font-bold text-base sm:text-lg theme-accent mb-3.5 flex items-center gap-2"><i class="fa-solid fa-toolbox"></i> Gear Rentals (iPhone, Mic, Light)</h3>
             <div id="grid-creator-gear" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3"></div>
@@ -617,11 +701,11 @@
           <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5 pt-3 border-t theme-border">
             <div>
               <label class="block text-[11px] font-mono uppercase tracking-wider theme-muted mb-1.5">Preferred Booking Date</label>
-              <input id="creator-booking-date" type="date" class="w-full px-4 py-3 rounded-xl theme-bg border theme-border text-sm focus:outline-none" />
+              <input id="creator-booking-date" type="date" class="w-full px-4 py-3 rounded-xl theme-bg border theme-border focus:outline-none" />
             </div>
             <div>
               <label class="block text-[11px] font-mono uppercase tracking-wider theme-muted mb-1.5">Shoot Type / Note (Optional)</label>
-              <input id="creator-shoot-note" type="text" placeholder="e.g. Podcast, Product Unboxing, Reel Batch" class="w-full px-4 py-3 rounded-xl theme-bg border theme-border text-sm focus:outline-none" />
+              <input id="creator-shoot-note" type="text" placeholder="e.g. Podcast, Product Unboxing, Reel Batch" class="w-full px-4 py-3 rounded-xl theme-bg border theme-border focus:outline-none" />
             </div>
           </div>
 
@@ -635,8 +719,8 @@
               <p id="creator-calc-split" class="text-xs theme-muted font-mono mt-1">50% Advance: ₹0 • At Pickup / Check-in: ₹0</p>
               <p id="creator-calc-summary" class="text-xs theme-accent font-mono mt-1">Selected Items: 0</p>
             </div>
-            <button type="button" onclick="requestNameForCreatorQuote()" class="w-full lg:w-auto px-8 py-4 rounded-full bg-theme-gradient font-display font-bold text-xs uppercase tracking-wider shadow-lg flex items-center justify-center gap-2 cursor-pointer hover:brightness-110 transition">
-              <i class="fa-brands fa-whatsapp text-base"></i>
+            <button type="button" onclick="requestNameForCreatorQuote()" class="w-full lg:w-auto px-8 py-4 min-h-[50px] rounded-full bg-theme-gradient font-display font-bold text-xs uppercase tracking-wider shadow-lg flex items-center justify-center gap-2 cursor-pointer hover:brightness-110 transition">
+              <i class="fa-brands fa-whatsapp text-lg"></i>
               <span>Book Studio / Gears on WhatsApp</span>
             </button>
           </div>
@@ -660,12 +744,42 @@
       </div>
       <div class="flex items-center gap-3 text-[11px] opacity-60 pt-2">
         <span>© 2026 CLIP CRAFTER • CREATE • CRAFT • CAPTIVATE</span>
-        <button onclick="openAdminModal()" title="Admin" aria-label="Admin Panel" class="w-7 h-7 rounded-full flex items-center justify-center opacity-25 hover:opacity-100 hover:bg-white/10 transition cursor-pointer">
-          <i class="fa-solid fa-lock text-[10px]"></i>
+        <button onclick="openAdminModal()" title="Admin" aria-label="Admin Panel" class="w-9 h-9 rounded-full flex items-center justify-center opacity-30 hover:opacity-100 hover:bg-white/10 transition cursor-pointer">
+          <i class="fa-solid fa-lock text-xs"></i>
         </button>
       </div>
     </div>
   </footer>
+
+  <!-- ==================== SLIDE-UP EVENT CATEGORY DRAWER ==================== -->
+  <div id="event-drawer-backdrop" onclick="if(event.target === this) closeEventDrawer()" class="drawer-backdrop fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-end md:items-center justify-center">
+    <div class="drawer-sheet theme-surface border-t md:border theme-border w-full md:max-w-2xl rounded-t-3xl md:rounded-3xl max-h-[88dvh] flex flex-col shadow-2xl">
+      <!-- Drag handle for mobile -->
+      <div class="pt-3 pb-1 flex justify-center md:hidden"><span class="w-12 h-1.5 rounded-full bg-white/25"></span></div>
+      <!-- Drawer Header -->
+      <div class="px-5 py-3.5 border-b theme-border flex items-center justify-between gap-3">
+        <div>
+          <h3 id="drawer-title" class="font-serif font-bold text-xl">Select Packages</h3>
+          <p id="drawer-subtitle" class="text-[11px] theme-muted">Tap any item to add it and set its date.</p>
+        </div>
+        <button type="button" onclick="closeEventDrawer()" class="w-10 h-10 rounded-full bg-white/10 text-white flex items-center justify-center cursor-pointer shrink-0">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <!-- Drawer Scrollable Body -->
+      <div id="drawer-items-grid" class="p-4 sm:p-5 overflow-y-auto space-y-3 flex-1"></div>
+      <!-- Drawer Footer -->
+      <div class="px-5 py-3.5 border-t theme-border theme-bg flex items-center justify-between gap-3">
+        <div>
+          <p class="text-[10px] font-mono uppercase theme-muted">Current Estimate</p>
+          <p id="drawer-total-preview" class="font-display font-black text-xl text-theme-gradient">₹0</p>
+        </div>
+        <button type="button" onclick="closeEventDrawer()" class="px-6 py-3 min-h-[44px] rounded-full bg-theme-gradient font-display font-bold text-xs uppercase tracking-wider cursor-pointer">
+          Done
+        </button>
+      </div>
+    </div>
+  </div>
 
   <!-- ==================== CUSTOMER NAME MODAL ==================== -->
   <div id="customer-name-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-md">
@@ -677,7 +791,7 @@
       <h3 class="font-display font-bold text-lg mb-1">Before We Chat</h3>
       <p class="text-xs theme-muted mb-5">Please enter your name so we can include it in your WhatsApp message.</p>
       <form onsubmit="submitCustomerNameToWhatsApp(event)" class="space-y-3.5">
-        <input id="customer-name-field" required type="text" placeholder="Enter your full name" class="w-full px-4 py-3.5 rounded-xl theme-bg border theme-border text-sm focus:outline-none text-center" />
+        <input id="customer-name-field" required type="text" placeholder="Enter your full name" class="w-full px-4 py-3.5 rounded-xl theme-bg border theme-border focus:outline-none text-center" />
         <button type="submit" class="w-full py-3.5 rounded-full bg-theme-gradient font-display font-bold text-xs uppercase tracking-wider cursor-pointer hover:brightness-110 transition">
           Continue to WhatsApp
         </button>
@@ -694,33 +808,27 @@
       </div>
       <span class="font-mono text-[10px] font-bold uppercase tracking-widest theme-accent">Currently Locked</span>
       <h3 id="lock-modal-title" class="font-display font-bold text-xl mt-1 mb-3">Section Locked</h3>
-      <p id="lock-modal-desc" class="theme-muted text-xs sm:text-sm leading-relaxed mb-6">
-        This panel is currently locked by the admin. Please check back later or contact us on WhatsApp.
-      </p>
-      <button type="button" onclick="closeLockModal()" class="w-full py-3.5 rounded-full bg-theme-gradient font-display font-bold text-xs uppercase cursor-pointer hover:brightness-110 transition">
-        Go Back
-      </button>
+      <p id="lock-modal-desc" class="theme-muted text-xs sm:text-sm leading-relaxed mb-6">This panel is currently locked by the admin.</p>
+      <button type="button" onclick="closeLockModal()" class="w-full py-3.5 rounded-full bg-theme-gradient font-display font-bold text-xs uppercase cursor-pointer">Go Back</button>
     </div>
   </div>
 
   <!-- ==================== ADMIN PANEL MODAL ==================== -->
-  <div id="admin-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/85 backdrop-blur-md">
-    <div class="theme-card rounded-3xl w-full max-w-4xl p-5 sm:p-8 relative max-h-[92vh] overflow-y-auto">
-      <button type="button" onclick="closeAdminModal()" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-white/10 text-white cursor-pointer"><i class="fa-solid fa-xmark"></i></button>
+  <div id="admin-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-4 bg-black/85 backdrop-blur-md">
+    <div class="theme-card rounded-3xl w-full max-w-4xl p-5 sm:p-8 relative max-h-[92dvh] overflow-y-auto">
+      <button type="button" onclick="closeAdminModal()" class="absolute top-4 right-4 w-10 h-10 rounded-full bg-white/10 text-white cursor-pointer"><i class="fa-solid fa-xmark"></i></button>
 
-      <!-- Login View -->
       <div id="admin-login-view">
         <h3 class="font-display font-bold text-xl mb-1">🔒 Admin Panel Login</h3>
         <p class="text-xs theme-muted mb-5">Manage panel locks, visitor counter, and all pricing data across Event, Editor & Creator.</p>
         <form onsubmit="handleAdminLogin(event)" class="space-y-3.5">
-          <input id="admin-id" required type="text" placeholder="Admin ID" class="w-full px-4 py-3 rounded-xl theme-bg border theme-border text-sm" />
-          <input id="admin-pass" required type="password" placeholder="Password" class="w-full px-4 py-3 rounded-xl theme-bg border theme-border text-sm" />
+          <input id="admin-id" required type="text" placeholder="Admin ID" class="w-full px-4 py-3 rounded-xl theme-bg border theme-border" />
+          <input id="admin-pass" required type="password" placeholder="Password" class="w-full px-4 py-3 rounded-xl theme-bg border theme-border" />
           <div id="admin-error" class="text-xs text-rose-400 font-bold hidden"></div>
           <button type="submit" class="w-full py-3.5 rounded-full bg-theme-gradient font-display font-bold text-xs uppercase cursor-pointer">Sign In</button>
         </form>
       </div>
 
-      <!-- Dashboard View -->
       <div id="admin-dashboard-view" class="hidden space-y-6">
         <div class="flex flex-wrap items-center justify-between gap-2 border-b theme-border pb-3">
           <h3 class="font-display font-bold text-lg text-theme-gradient">Clip Crafter Admin</h3>
@@ -730,7 +838,6 @@
           </div>
         </div>
 
-        <!-- Live Site Visitor Counter -->
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 p-4 rounded-2xl theme-bg border theme-border">
           <div class="p-3 rounded-xl theme-surface border theme-border">
             <div class="flex items-center gap-1.5 text-[10px] font-mono uppercase text-emerald-400">
@@ -751,20 +858,17 @@
           </div>
         </div>
 
-        <!-- PANEL LOCK / UNLOCK CONTROLS -->
         <div class="p-4 rounded-2xl theme-bg border theme-border">
           <h4 class="text-sm font-bold mb-3">Panel Lock / Unlock Controls</h4>
           <div id="admin-panel-locks" class="grid grid-cols-1 sm:grid-cols-3 gap-2.5"></div>
         </div>
 
-        <!-- ADMIN DATA EDITOR TABS (EVENT / EDITOR / CREATOR) -->
         <div class="space-y-4">
           <div class="flex flex-wrap gap-2">
             <button type="button" onclick="switchAdminTab('event')" id="adm-tab-event" class="px-4 py-2 rounded-full bg-theme-gradient font-display text-[11px] font-bold uppercase cursor-pointer">Event Data</button>
             <button type="button" onclick="switchAdminTab('editor')" id="adm-tab-editor" class="px-4 py-2 rounded-full theme-bg border theme-border font-display text-[11px] font-bold uppercase cursor-pointer">Editor Data</button>
             <button type="button" onclick="switchAdminTab('creator')" id="adm-tab-creator" class="px-4 py-2 rounded-full theme-bg border theme-border font-display text-[11px] font-bold uppercase cursor-pointer">Creator Data</button>
           </div>
-
           <div id="admin-tab-content" class="space-y-4"></div>
         </div>
       </div>
@@ -781,13 +885,14 @@
     const WHATSAPP_NUMBER = '917870924504';
     const ADMIN_USER = 'clipadmin';
     const ADMIN_PASS_PLAIN = 'Clip@2026#Patna';
+    const STORE_KEY = 'cc_store_v4';
 
     let currentActivePanel = 'event';
     let currentAdminTab = 'event';
+    let currentDrawerCat = null;
 
     const THEME_META_COLOR = { event: '#24050C', editor: '#090A0F', creator: '#040B06' };
 
-    // ==================== DEFAULT DATA FOR ALL 3 PANELS ====================
     const DEFAULT_STORE = {
       locks: { event: false, editor: false, creator: false },
       extraReelRate: 1000,
@@ -835,26 +940,37 @@
     };
 
     function getStore() {
-      const saved = JSON.parse(localStorage.getItem('cc_store_v3') || 'null');
-      if (!saved) return JSON.parse(JSON.stringify(DEFAULT_STORE));
-      return {
-        ...JSON.parse(JSON.stringify(DEFAULT_STORE)),
-        ...saved,
-        locks: { ...DEFAULT_STORE.locks, ...(saved.locks || {}) }
-      };
+      try {
+        const raw = localStorage.getItem(STORE_KEY);
+        if (!raw) return JSON.parse(JSON.stringify(DEFAULT_STORE));
+        const saved = JSON.parse(raw);
+        return {
+          locks: { ...DEFAULT_STORE.locks, ...(saved.locks || {}) },
+          extraReelRate: typeof saved.extraReelRate === 'number' ? saved.extraReelRate : DEFAULT_STORE.extraReelRate,
+          extraHrRate: typeof saved.extraHrRate === 'number' ? saved.extraHrRate : DEFAULT_STORE.extraHrRate,
+          events: Array.isArray(saved.events) ? saved.events : JSON.parse(JSON.stringify(DEFAULT_STORE.events)),
+          editorPackages: Array.isArray(saved.editorPackages) ? saved.editorPackages : JSON.parse(JSON.stringify(DEFAULT_STORE.editorPackages)),
+          creatorItems: Array.isArray(saved.creatorItems) ? saved.creatorItems : JSON.parse(JSON.stringify(DEFAULT_STORE.creatorItems)),
+        };
+      } catch (err) {
+        return JSON.parse(JSON.stringify(DEFAULT_STORE));
+      }
     }
-    function saveStore(data) { localStorage.setItem('cc_store_v3', JSON.stringify(data)); }
 
-    // ==================== NAVIGATION & LOCK STATE SYNC ====================
+    function saveStore(data) {
+      localStorage.setItem(STORE_KEY, JSON.stringify(data));
+    }
+
+    // ==================== NAVIGATION & LOCKS ====================
     function syncHeaderIcons() {
       const locks = getStore().locks;
       const defaults = { event: 'fa-crown', editor: 'fa-wand-magic-sparkles', creator: 'fa-video' };
       ['event', 'editor', 'creator'].forEach(p => {
-        const iconCls = locks[p] ? 'fa-lock' : defaults[p];
+        const cls = locks[p] ? 'fa-lock' : defaults[p];
         const dEl = document.getElementById(`icon-desk-${p}`);
         const mEl = document.getElementById(`icon-mob-${p}`);
-        if (dEl) dEl.className = `fa-solid ${iconCls}`;
-        if (mEl) mEl.className = `fa-solid ${iconCls} text-[10px]`;
+        if (dEl) dEl.className = `fa-solid ${cls}`;
+        if (mEl) mEl.className = `fa-solid ${cls} text-[10px]`;
       });
     }
 
@@ -862,21 +978,18 @@
       document.body.setAttribute('data-theme', mode);
       document.getElementById('meta-theme-color').setAttribute('content', THEME_META_COLOR[mode] || '#24050C');
       const idx = mode === 'event' ? 0 : mode === 'editor' ? 1 : 2;
-      const dInd = document.getElementById('indicator-desktop');
-      const mInd = document.getElementById('indicator-mobile');
-      if (dInd) dInd.style.transform = `translateX(${idx * 100}%)`;
-      if (mInd) mInd.style.transform = `translateX(${idx * 100}%)`;
+      document.getElementById('indicator-desktop').style.transform = `translateX(${idx * 100}%)`;
+      document.getElementById('indicator-mobile').style.transform = `translateX(${idx * 100}%)`;
       document.querySelectorAll('.mode-btn').forEach(btn => {
         btn.classList.toggle('active', btn.getAttribute('data-tab') === mode);
       });
     }
 
     function selectSection(mode) {
-      const locks = getStore().locks;
-      if (locks[mode]) {
+      if (getStore().locks[mode]) {
         const labels = { event: 'Event', editor: 'Editor', creator: 'Creator' };
         document.getElementById('lock-modal-title').textContent = `${labels[mode]} Panel — Locked`;
-        document.getElementById('lock-modal-desc').textContent = `The ${labels[mode]} section is currently locked by the admin. Please check back later or contact us on WhatsApp.`;
+        document.getElementById('lock-modal-desc').textContent = `The ${labels[mode]} section is currently locked by the admin.`;
         const m = document.getElementById('lock-modal');
         m.classList.remove('hidden'); m.classList.add('flex');
         return;
@@ -924,22 +1037,43 @@
       showToast('Visitor counter reset.');
     }
 
-    // ==================== RENDER PANEL 1: EVENT ====================
+    // ==================== EVENT STATE & SLIDE-UP DRAWER ====================
     let selectedMap = {};
     let extraReels = 0, shootHours = 0;
 
-    function renderEventGrids() {
-      const store = getStore();
-      document.getElementById('extra-reel-rate-label').textContent = store.extraReelRate.toLocaleString('en-IN');
-      document.getElementById('extra-hr-rate-label').textContent = store.extraHrRate.toLocaleString('en-IN');
-      const makeCard = (ev) => {
+    const DRAWER_META = {
+      wedding: { title: '💍 Wedding & Ceremonies', sub: 'Select one or more ceremonies and choose dates.' },
+      other: { title: '🎂 Birthday & Other Events', sub: 'Birthday, Anniversary, Baby Shower, Griha Pravesh & E-Cards.' },
+      vehicle: { title: '🚗 Car & Bike Cinematic Shoots', sub: 'High-impact reels for cars and bikes.' },
+      extra: { title: '✨ Extra Features & Add-Ons', sub: 'Custom services & add-ons.' }
+    };
+
+    function openEventDrawer(category) {
+      currentDrawerCat = category;
+      document.getElementById('drawer-title').textContent = DRAWER_META[category].title;
+      document.getElementById('drawer-subtitle').textContent = DRAWER_META[category].sub;
+      renderDrawerItems();
+      document.getElementById('event-drawer-backdrop').classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeEventDrawer() {
+      document.getElementById('event-drawer-backdrop').classList.remove('open');
+      document.body.style.overflow = '';
+      currentDrawerCat = null;
+    }
+
+    function renderDrawerItems() {
+      if (!currentDrawerCat) return;
+      const items = getStore().events.filter(e => e.category === currentDrawerCat);
+      document.getElementById('drawer-items-grid').innerHTML = items.length ? items.map(ev => {
         const isChecked = !!selectedMap[ev.id];
         const dateVal = selectedMap[ev.id]?.date || '';
         return `
-          <div class="rounded-2xl p-3.5 theme-bg border ${isChecked ? 'border-[var(--accent-2)] shadow-[0_0_16px_var(--glow-color)]' : 'theme-border'} transition">
-            <label class="flex items-start justify-between gap-2 cursor-pointer">
-              <span class="flex items-start gap-2.5">
-                <input type="checkbox" ${isChecked ? 'checked' : ''} onchange="toggleEvent('${ev.id}', this.checked)" class="w-4 h-4 mt-0.5 shrink-0" />
+          <div class="rounded-2xl p-4 theme-bg border ${isChecked ? 'border-[var(--accent-2)] shadow-[0_0_16px_var(--glow-color)]' : 'theme-border'} transition">
+            <label class="flex items-start justify-between gap-3 cursor-pointer">
+              <span class="flex items-start gap-3">
+                <input type="checkbox" ${isChecked ? 'checked' : ''} onchange="toggleEvent('${ev.id}', this.checked)" class="w-5 h-5 mt-0.5 shrink-0" />
                 <span>
                   <span class="block text-sm font-bold leading-snug">${ev.name}</span>
                   <span class="inline-block mt-1 px-2 py-0.5 rounded theme-surface border theme-border theme-accent font-mono text-[10px] font-bold">${ev.reels}</span>
@@ -947,24 +1081,63 @@
               </span>
               <span class="font-display font-black text-base text-theme-gradient shrink-0">₹${ev.price.toLocaleString('en-IN')}</span>
             </label>
-            <div class="${isChecked ? 'block' : 'hidden'} mt-3 pt-2.5 border-t theme-border">
+            <div class="${isChecked ? 'block' : 'hidden'} mt-3 pt-3 border-t theme-border">
               <label class="block text-[10px] font-mono uppercase tracking-wider theme-muted mb-1">Select Date for ${ev.name}</label>
-              <input type="date" value="${dateVal}" onchange="setEventDate('${ev.id}', this.value)" class="w-full px-3 py-2.5 rounded-xl theme-surface border theme-border text-xs focus:outline-none" />
+              <input type="date" value="${dateVal}" onchange="setEventDate('${ev.id}', this.value)" class="w-full px-3 py-2.5 rounded-xl theme-surface border theme-border focus:outline-none" />
             </div>
           </div>`;
-      };
-      document.getElementById('grid-wedding').innerHTML = store.events.filter(e => e.category === 'wedding').map(makeCard).join('');
-      document.getElementById('grid-other').innerHTML = store.events.filter(e => e.category === 'other').map(makeCard).join('');
-      document.getElementById('grid-vehicle').innerHTML = store.events.filter(e => e.category === 'vehicle').map(makeCard).join('');
-      const extras = store.events.filter(e => e.category === 'extra');
-      document.getElementById('admin-extra-features-wrap').classList.toggle('hidden', !extras.length);
-      document.getElementById('grid-extra').innerHTML = extras.map(makeCard).join('');
+      }).join('') : `<p class="text-xs theme-muted text-center py-6">No items in this category yet.</p>`;
       updateCartCalc();
     }
-    function toggleEvent(id, checked) { if (checked) selectedMap[id] = { date: '' }; else delete selectedMap[id]; renderEventGrids(); }
+
+    function renderEventGrids() {
+      const store = getStore();
+      document.getElementById('extra-reel-rate-label').textContent = store.extraReelRate.toLocaleString('en-IN');
+      document.getElementById('extra-hr-rate-label').textContent = store.extraHrRate.toLocaleString('en-IN');
+
+      // Show/hide Extra Features card depending on persisted items
+      const extraCount = store.events.filter(e => e.category === 'extra').length;
+      const extraCard = document.getElementById('card-cat-extra');
+      extraCard.classList.toggle('hidden', extraCount === 0);
+      extraCard.classList.toggle('flex', extraCount > 0);
+
+      // Update selected badges on each category card
+      ['wedding', 'other', 'vehicle', 'extra'].forEach(cat => {
+        const count = store.events.filter(e => e.category === cat && selectedMap[e.id]).length;
+        const badge = document.getElementById(`badge-count-${cat}`);
+        if (badge) badge.textContent = `${count} Selected`;
+      });
+
+      // Selected chips summary
+      const selIds = Object.keys(selectedMap);
+      const wrap = document.getElementById('selected-events-summary');
+      const chips = document.getElementById('selected-events-chips');
+      if (selIds.length) {
+        wrap.classList.remove('hidden');
+        chips.innerHTML = selIds.map(id => {
+          const ev = store.events.find(e => e.id === id);
+          if (!ev) return '';
+          return `<span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full theme-surface border theme-border text-[11px] font-bold">
+            ${ev.name} <button type="button" onclick="toggleEvent('${id}', false)" class="theme-accent ml-1 cursor-pointer">×</button>
+          </span>`;
+        }).join('');
+      } else {
+        wrap.classList.add('hidden');
+      }
+
+      if (currentDrawerCat) renderDrawerItems();
+      updateCartCalc();
+    }
+
+    function toggleEvent(id, checked) {
+      if (checked) selectedMap[id] = { date: '' };
+      else delete selectedMap[id];
+      renderEventGrids();
+    }
     function setEventDate(id, val) { if (selectedMap[id]) selectedMap[id].date = val; }
     function adjustExtraReels(d) { extraReels = Math.max(0, Math.min(20, extraReels + d)); document.getElementById('calc-extra-reels').textContent = extraReels; updateCartCalc(); }
     function adjustShootHrs(d) { shootHours = Math.max(0, Math.min(20, shootHours + d)); document.getElementById('calc-shoot-hrs').textContent = `${shootHours}h`; updateCartCalc(); }
+
     function updateCartCalc() {
       const store = getStore();
       let total = 0, totalReels = extraReels;
@@ -975,7 +1148,9 @@
       total += extraReels * store.extraReelRate + shootHours * store.extraHrRate;
       const outside = document.getElementById('calc-outside-patna')?.checked;
       const advance = Math.round(total * 0.5);
-      document.getElementById('calc-total').textContent = '₹' + total.toLocaleString('en-IN') + (outside ? ' + Travel' : '');
+      const formatted = '₹' + total.toLocaleString('en-IN');
+      document.getElementById('calc-total').textContent = formatted + (outside ? ' + Travel' : '');
+      document.getElementById('drawer-total-preview').textContent = formatted;
       document.getElementById('calc-split').textContent = `50% Advance: ₹${advance.toLocaleString('en-IN')} • Before Delivery: ₹${(total - advance).toLocaleString('en-IN')}`;
       document.getElementById('calc-reels-summary').textContent = `Total Reels Included: ${totalReels}`;
     }
@@ -998,9 +1173,9 @@
             <div class="flex items-center justify-between pt-2 border-t theme-border">
               <span class="text-[10px] font-mono uppercase theme-muted">Quantity</span>
               <div class="flex items-center gap-2">
-                <button type="button" onclick="adjustEditQty('${item.id}', -1)" class="w-8 h-8 rounded-lg theme-surface border theme-border font-bold cursor-pointer">−</button>
+                <button type="button" onclick="adjustEditQty('${item.id}', -1)" class="w-9 h-9 rounded-lg theme-surface border theme-border font-bold cursor-pointer">−</button>
                 <span class="font-mono font-bold text-xs w-5 text-center">${q}</span>
-                <button type="button" onclick="adjustEditQty('${item.id}', 1)" class="w-8 h-8 rounded-lg theme-surface border theme-border font-bold cursor-pointer">+</button>
+                <button type="button" onclick="adjustEditQty('${item.id}', 1)" class="w-9 h-9 rounded-lg theme-surface border theme-border font-bold cursor-pointer">+</button>
               </div>
             </div>
           </div>`;
@@ -1046,9 +1221,9 @@
             <div class="flex items-center justify-between pt-2 border-t theme-border">
               <span class="text-[10px] font-mono uppercase theme-muted">Qty / Days</span>
               <div class="flex items-center gap-2">
-                <button type="button" onclick="adjustCreatorQty('${item.id}', -1)" class="w-8 h-8 rounded-lg theme-surface border theme-border font-bold cursor-pointer">−</button>
+                <button type="button" onclick="adjustCreatorQty('${item.id}', -1)" class="w-9 h-9 rounded-lg theme-surface border theme-border font-bold cursor-pointer">−</button>
                 <span class="font-mono font-bold text-xs w-5 text-center">${q}</span>
-                <button type="button" onclick="adjustCreatorQty('${item.id}', 1)" class="w-8 h-8 rounded-lg theme-surface border theme-border font-bold cursor-pointer">+</button>
+                <button type="button" onclick="adjustCreatorQty('${item.id}', 1)" class="w-9 h-9 rounded-lg theme-surface border theme-border font-bold cursor-pointer">+</button>
               </div>
             </div>
           </div>`;
@@ -1152,8 +1327,8 @@
     let selectedCardType = 'Wedding';
     function setCardType(type, btn) {
       selectedCardType = type;
-      document.querySelectorAll('.card-type-btn').forEach(b => b.className = 'card-type-btn py-2.5 rounded-xl theme-bg border theme-border font-bold text-xs cursor-pointer');
-      if (btn) btn.className = 'card-type-btn py-2.5 rounded-xl bg-theme-gradient font-bold text-xs cursor-pointer';
+      document.querySelectorAll('.card-type-btn').forEach(b => b.className = 'card-type-btn py-3 rounded-xl theme-bg border theme-border font-bold text-xs cursor-pointer');
+      if (btn) btn.className = 'card-type-btn py-3 rounded-xl bg-theme-gradient font-bold text-xs cursor-pointer';
       updateCardPreview();
     }
     function updateCardPreview() {
@@ -1163,7 +1338,7 @@
       document.getElementById('preview-card-venue').textContent = document.getElementById('card-venue-input').value || 'Patna, Bihar';
     }
 
-    // ==================== ADMIN PANEL (ALL 3 PANELS + LOCK/UNLOCK) ====================
+    // ==================== ADMIN PANEL ====================
     async function sha256(str) {
       const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(str));
       return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
@@ -1220,7 +1395,6 @@
           </div>`;
       }).join('');
     }
-
     function togglePanelLock(panelKey) {
       const store = getStore();
       store.locks[panelKey] = !store.locks[panelKey];
@@ -1233,8 +1407,7 @@
     function switchAdminTab(tab) {
       currentAdminTab = tab;
       ['event', 'editor', 'creator'].forEach(t => {
-        const b = document.getElementById(`adm-tab-${t}`);
-        b.className = t === tab
+        document.getElementById(`adm-tab-${t}`).className = t === tab
           ? 'px-4 py-2 rounded-full bg-theme-gradient font-display text-[11px] font-bold uppercase cursor-pointer'
           : 'px-4 py-2 rounded-full theme-bg border theme-border font-display text-[11px] font-bold uppercase cursor-pointer';
       });
@@ -1249,9 +1422,9 @@
           <div class="space-y-2 max-h-60 overflow-y-auto pr-1">
             ${store.events.map((ev, i) => `
               <div class="grid grid-cols-12 gap-2 items-center theme-bg p-2 rounded-lg border theme-border text-xs">
-                <input data-i="${i}" data-f="name" value="${ev.name}" class="adm-ev-inp col-span-5 px-2 py-1 rounded theme-surface border theme-border" />
-                <input data-i="${i}" data-f="reels" value="${ev.reels}" class="adm-ev-inp col-span-3 px-2 py-1 rounded theme-surface border theme-border" />
-                <input data-i="${i}" data-f="price" type="number" value="${ev.price}" class="adm-ev-inp col-span-3 px-2 py-1 rounded theme-surface border theme-border" />
+                <input data-i="${i}" data-f="name" value="${ev.name}" class="adm-ev-inp col-span-5 px-2 py-1.5 rounded theme-surface border theme-border" />
+                <input data-i="${i}" data-f="reels" value="${ev.reels}" class="adm-ev-inp col-span-3 px-2 py-1.5 rounded theme-surface border theme-border" />
+                <input data-i="${i}" data-f="price" type="number" value="${ev.price}" class="adm-ev-inp col-span-3 px-2 py-1.5 rounded theme-surface border theme-border" />
                 <button type="button" onclick="delAdminItem('event', ${i})" class="col-span-1 text-rose-400 cursor-pointer"><i class="fa-solid fa-trash"></i></button>
               </div>`).join('')}
           </div>
@@ -1274,9 +1447,9 @@
           <div class="space-y-2 max-h-60 overflow-y-auto pr-1">
             ${store.editorPackages.map((p, i) => `
               <div class="grid grid-cols-12 gap-2 items-center theme-bg p-2 rounded-lg border theme-border text-xs">
-                <input data-i="${i}" data-f="name" value="${p.name}" class="adm-ed-inp col-span-4 px-2 py-1 rounded theme-surface border theme-border" />
-                <input data-i="${i}" data-f="tag" value="${p.tag}" class="adm-ed-inp col-span-4 px-2 py-1 rounded theme-surface border theme-border" />
-                <input data-i="${i}" data-f="price" type="number" value="${p.price}" class="adm-ed-inp col-span-3 px-2 py-1 rounded theme-surface border theme-border" />
+                <input data-i="${i}" data-f="name" value="${p.name}" class="adm-ed-inp col-span-4 px-2 py-1.5 rounded theme-surface border theme-border" />
+                <input data-i="${i}" data-f="tag" value="${p.tag}" class="adm-ed-inp col-span-4 px-2 py-1.5 rounded theme-surface border theme-border" />
+                <input data-i="${i}" data-f="price" type="number" value="${p.price}" class="adm-ed-inp col-span-3 px-2 py-1.5 rounded theme-surface border theme-border" />
                 <button type="button" onclick="delAdminItem('editor', ${i})" class="col-span-1 text-rose-400 cursor-pointer"><i class="fa-solid fa-trash"></i></button>
               </div>`).join('')}
           </div>
@@ -1296,9 +1469,9 @@
           <div class="space-y-2 max-h-60 overflow-y-auto pr-1">
             ${store.creatorItems.map((p, i) => `
               <div class="grid grid-cols-12 gap-2 items-center theme-bg p-2 rounded-lg border theme-border text-xs">
-                <input data-i="${i}" data-f="name" value="${p.name}" class="adm-cr-inp col-span-4 px-2 py-1 rounded theme-surface border theme-border" />
-                <input data-i="${i}" data-f="tag" value="${p.tag}" class="adm-cr-inp col-span-4 px-2 py-1 rounded theme-surface border theme-border" />
-                <input data-i="${i}" data-f="price" type="number" value="${p.price}" class="adm-cr-inp col-span-3 px-2 py-1 rounded theme-surface border theme-border" />
+                <input data-i="${i}" data-f="name" value="${p.name}" class="adm-cr-inp col-span-4 px-2 py-1.5 rounded theme-surface border theme-border" />
+                <input data-i="${i}" data-f="tag" value="${p.tag}" class="adm-cr-inp col-span-4 px-2 py-1.5 rounded theme-surface border theme-border" />
+                <input data-i="${i}" data-f="price" type="number" value="${p.price}" class="adm-cr-inp col-span-3 px-2 py-1.5 rounded theme-surface border theme-border" />
                 <button type="button" onclick="delAdminItem('creator', ${i})" class="col-span-1 text-rose-400 cursor-pointer"><i class="fa-solid fa-trash"></i></button>
               </div>`).join('')}
           </div>
@@ -1369,19 +1542,30 @@
         saveStore(store); renderCreatorGrids();
       }
       renderAdminTabContent();
-      showToast('Item added!');
+      showToast('Item saved & persisted!');
     }
 
     function delAdminItem(tab, idx) {
       const store = getStore();
-      if (tab === 'event') { store.events.splice(idx, 1); saveStore(store); renderEventGrids(); }
-      else if (tab === 'editor') { store.editorPackages.splice(idx, 1); saveStore(store); renderEditorGrids(); }
-      else { store.creatorItems.splice(idx, 1); saveStore(store); renderCreatorGrids(); }
+      if (tab === 'event') {
+        const removed = store.events.splice(idx, 1)[0];
+        if (removed) delete selectedMap[removed.id];
+        saveStore(store); renderEventGrids();
+      } else if (tab === 'editor') {
+        const removed = store.editorPackages.splice(idx, 1)[0];
+        if (removed) delete editQty[removed.id];
+        saveStore(store); renderEditorGrids();
+      } else {
+        const removed = store.creatorItems.splice(idx, 1)[0];
+        if (removed) delete creatorQty[removed.id];
+        saveStore(store); renderCreatorGrids();
+      }
       renderAdminTabContent();
     }
 
     function resetAdminDefaults() {
-      localStorage.removeItem('cc_store_v3');
+      localStorage.removeItem(STORE_KEY);
+      selectedMap = {}; editQty = {}; creatorQty = {};
       syncHeaderIcons(); renderAdminLocks(); renderAdminTabContent();
       renderEventGrids(); renderEditorGrids(); renderCreatorGrids();
       showToast('All panels reset to defaults!');
